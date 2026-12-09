@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Amin Assadi - أمين العصادي | متخصص في مونتاج الفيديو وتكنولوجيا المعلومات والأمن السيبراني - ولاية قابس، تونس" />
+  <title>Amin Assadi | أمين العصادي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #060913;
+      --glass-bg: rgba(17, 25, 45, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-highlight: rgba(56, 189, 248, 0.25);
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent: #22d3ee;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* خلفية ضوئية متحركة */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #0f172a 0%, #050811 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.45;
+      animation: floatOrb 12s infinite alternate ease-in-out;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #0284c7;
+      top: -60px;
+      right: -60px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #4f46e5;
+      bottom: -80px;
+      left: -60px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 220px;
+      height: 220px;
+      background: #06b6d4;
+      top: 45%;
+      left: 40%;
+      opacity: 0.25;
+      animation-delay: -2s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.12); }
+    }
+
+    /* الحاوية الرئيسية الزجاجية */
+    .main-card {
+      width: 100%;
+      max-width: 860px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 40px 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* الهيدر والعنوان */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    h1.brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.3rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 20%, #38bdf8 60%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .ar-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* شريط الخيارات الزجاجي (Tabs) */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 8px;
+      background: rgba(9, 13, 26, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      flex: 1 1 180px;
+      padding: 13px 20px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.24));
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* محتوى الأقسام */
+    .tab-panel {
+      display: none;
+      animation: panelFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .intro-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 22px;
+      line-height: 1.85;
+      font-size: 1.03rem;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .glass-subcard {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .glass-subcard:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .info-label {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    /* خط الزمن للمسار المهني والإنجازات */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 20px 24px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-right: 4px solid var(--primary);
+      border-radius: 16px;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(-4px);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .timeline-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+
+    .timeline-desc {
+      color: #cbd5e1;
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+
+    /* بطاقات المنصات */
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .platform-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(15, 23, 42, 0.45));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 20px;
+      padding: 24px;
+      transition: all 0.35s ease;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(129, 140, 248, 0.5);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .platform-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.16);
+      color: #a5b4fc;
+      margin-bottom: 12px;
+    }
+
+    .platform-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .platform-en {
+      font-family: 'Outfit', sans-serif;
+      color: var(--primary);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .platform-text {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+
+    /* الفوتر */
+    .footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .main-card {
+        padding: 28px 18px;
+        border-radius: 22px;
+      }
+      .tab-btn {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="main-card">
+    <header class="header">
+      <div class="badge">
+        <span class="dot"></span>
+        <span>الملف الشخصي الرسمي</span>
+      </div>
+      <h1 class="brand-title">Amin Assadi</h1>
+      <div class="ar-name">أمين العصادي</div>
+      <p class="tagline">متخصص في مونتاج الفيديو وتكنولوجيا المعلومات، يعمل في مجال الأمن السيبراني وتطوير الحلول الرقمية.</p>
+    </header>
+
+    <!-- أزرار التنقل الزجاجية -->
+    <nav class="nav-tabs" role="tablist" aria-label="أقسام الملف الشخصي">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="openTab(event, 'bio')">
+        التعريف والسيرة الذاتية
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="openTab(event, 'career')">
+        المسار المهني والإنجازات
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="openTab(event, 'platforms')">
+        المنصات والمشاريع
+      </button>
+    </nav>
+
+    <!-- القسم الأول: التعريف والسيرة الذاتية -->
+    <section id="bio" class="tab-panel active" role="tabpanel">
+      <div class="intro-box">
+        <strong>أمين العصادي</strong> (بالإنجليزية: <strong>Amin Assadi</strong>) هو متخصص في مونتاج الفيديو وتكنولوجيا المعلومات، يعمل في مجال الأمن السيبراني وتطوير البرمجيات، ويقع مقره في ولاية قابس، تونس.
+      </div>
+
+      <div class="info-grid">
+        <div class="glass-subcard">
+          <div class="info-label">الاسم الكامل</div>
+          <div class="info-value">أمين العصادي (Amin Assadi)</div>
+        </div>
+        <div class="glass-subcard">
+          <div class="info-label">تاريخ الميلاد</div>
+          <div class="info-value">8 جوان</div>
+        </div>
+        <div class="glass-subcard">
+          <div class="info-label">مكان الولادة والإقامة</div>
+          <div class="info-value">ولاية قابس، تونس</div>
+        </div>
+        <div class="glass-subcard">
+          <div class="info-label">المهنة والتخصص</div>
+          <div class="info-value">مونتاج فيديو، أمن سيبراني، مطور برمجيات</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: المسار المهني والإنجازات -->
+    <section id="career" class="tab-panel" role="tabpanel">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-title">البدايات والتأهيل التقني</div>
+          <p class="timeline-desc">
+            بدأ أمين العصادي رحلته في مجال المونتاج عبر منصة ويب محلية في قابس، ثم أكمل دبلوماً في تكنولوجيا المعلومات والاتصالات، وحصل على شهادة في الأمن السيبراني لتعزيز مهاراته التقنية.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-title">الخبرة المهنية وتطوير الحلول</div>
+          <p class="timeline-desc">
+            انطلق في مسيرته المهنية ضمن المجال التقني في تونس، حيث عمل على تطوير حلول متكاملة لتأمين الإنترنت وتحرير الفيديو الاحترافي لصالح المؤسسات وصنّاع المحتوى.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-title">تأسيس المنصة الخاصة (2024)</div>
+          <p class="timeline-desc">
+            في عام 2024 أسس منصته الخاصة لتقديم خدمات مونتاج الفيديو وتأمين الإنترنت، ونجح في تقديم حلول تقنية وإبداعية موجهة للشركات والمشاريع الرقمية.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: المنصات -->
+    <section id="platforms" class="tab-panel" role="tabpanel">
+      <div class="platforms-grid">
+        <article class="platform-card">
+          <span class="platform-tag">الإنتاج المرئي والمونتاج</span>
+          <h3 class="platform-name">منصة مونتاج الفيديو</h3>
+          <span class="platform-en">MontajPro / ClipMaster</span>
+          <p class="platform-text">
+            تقدم خدمات تحرير الفيديو الاحترافي، التصميم الجرافيكي، وتصدير المحتوى المرئي بجودة عالية، وتستهدف المذيعين، المؤثرين، والشركات الإعلامية.
+          </p>
+        </article>
+
+        <article class="platform-card">
+          <span class="platform-tag">الحماية وأمن المعلومات</span>
+          <h3 class="platform-name">منصة الأمن السيبراني</h3>
+          <span class="platform-en">SecureNet / CyberGuard</span>
+          <p class="platform-text">
+            توفر استشارات الأمن السيبراني، تقييم المخاطر الرقمية، وتطبيق حلول الحماية المتقدمة (جدار الحماية، التشفير، ومراقبة الشبكات) للشركات والمؤسسات.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Amin Assadi — جميع الحقوق محفوظة</span>
+      <a href="https://sites.google.com/view/ammin-assadi/accueil" target="_blank" rel="noopener">الصفحة التعريفية على Google Sites ↗</a>
+    </footer>
+  </main>
+
+  <script>
+    function openTab(event, tabId) {
+      const panels = document.querySelectorAll('.tab-panel');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      panels.forEach(panel => panel.classList.remove('active'));
+      buttons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+
+      document.getElementById(tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+      event.currentTarget.setAttribute('aria-selected', 'true');
+    }
+  </script>
+</body>
+</html>
