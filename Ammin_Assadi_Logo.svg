@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1400" viewBox="0 0 1200 1400">
+  <defs>
+    <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff00e5"/>
+      <stop offset="48%" stop-color="#8b5cff"/>
+      <stop offset="100%" stop-color="#00e5ff"/>
+    </linearGradient>
+    <linearGradient id="neon2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="55%" stop-color="#8b5cff"/>
+      <stop offset="100%" stop-color="#ff00e5"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#8b5cff" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#00e5ff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="1400" fill="#050816"/>
+  <rect width="1200" height="1400" fill="url(#halo)"/>
+
+  <!-- outer ring / circuit accents -->
+  <circle cx="600" cy="510" r="430" fill="none" stroke="#1e2a5a" stroke-width="2" stroke-dasharray="4 14" opacity="0.9"/>
+  <circle cx="975" cy="330" r="10" fill="#00e5ff" filter="url(#glow)"/>
+  <circle cx="225" cy="330" r="10" fill="#ff00e5" filter="url(#glow)"/>
+  <circle cx="975" cy="690" r="8" fill="#8b5cff" filter="url(#glow)"/>
+  <circle cx="225" cy="690" r="8" fill="#00e5ff" filter="url(#glow)"/>
+  <path d="M235 330 H360" stroke="#ff00e5" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <path d="M840 330 H965" stroke="#00e5ff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <path d="M233 690 H330" stroke="#00e5ff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M870 690 H967" stroke="#8b5cff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- SHIELD : cybersecurity -->
+  <path d="M600 95 L885 205 V545 C885 755 745 880 600 945 C455 880 315 755 315 545 V205 Z"
+        fill="#0a0f2e" stroke="url(#neon)" stroke-width="16" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M600 145 L835 238 V540 C835 715 718 822 600 882 C482 822 365 715 365 540 V238 Z"
+        fill="none" stroke="url(#neon2)" stroke-width="4" opacity="0.85"/>
+
+  <!-- film-strip notches (video editing) on shield sides -->
+  <g fill="#00e5ff" opacity="0.9" filter="url(#soft)">
+    <rect x="338" y="300" width="18" height="34" rx="4"/>
+    <rect x="338" y="365" width="18" height="34" rx="4"/>
+    <rect x="338" y="430" width="18" height="34" rx="4"/>
+  </g>
+  <g fill="#ff00e5" opacity="0.9" filter="url(#soft)">
+    <rect x="844" y="300" width="18" height="34" rx="4"/>
+    <rect x="844" y="365" width="18" height="34" rx="4"/>
+    <rect x="844" y="430" width="18" height="34" rx="4"/>
+  </g>
+
+  <!-- circuit nodes inside shield -->
+  <g stroke="#8b5cff" stroke-width="5" stroke-linecap="round" opacity="0.9">
+    <path d="M440 250 H545"/><path d="M655 250 H760"/>
+  </g>
+  <circle cx="440" cy="250" r="11" fill="#00e5ff" filter="url(#glow)"/>
+  <circle cx="760" cy="250" r="11" fill="#ff00e5" filter="url(#glow)"/>
+  <circle cx="545" cy="250" r="8" fill="#ffffff"/>
+  <circle cx="655" cy="250" r="8" fill="#ffffff"/>
+
+  <!-- PLAY button : video editing -->
+  <circle cx="600" cy="545" r="205" fill="#070b26" stroke="url(#neon)" stroke-width="10" filter="url(#glow)"/>
+  <circle cx="600" cy="545" r="178" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.18"/>
+  <path d="M535 435 L740 545 L535 655 Z" fill="url(#neon)" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <!-- lock hint at bottom of shield -->
+  <g transform="translate(600,795)" filter="url(#soft)">
+    <rect x="-34" y="-6" width="68" height="52" rx="12" fill="url(#neon)"/>
+    <path d="M-20 -6 V-28 a20 20 0 0 1 40 0 V-6" fill="none" stroke="#00e5ff" stroke-width="9"/>
+    <circle cx="0" cy="18" r="8" fill="#050816"/>
+    <rect x="-3" y="22" width="6" height="14" rx="3" fill="#050816"/>
+  </g>
+
+  <!-- NAME -->
+  <text x="600" y="1065" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="92" font-weight="900" letter-spacing="3" fill="#ffffff">AMMIN <tspan fill="url(#neon)">ASSADI</tspan></text>
+  <rect x="330" y="1095" width="540" height="6" rx="3" fill="url(#neon)" filter="url(#glow)"/>
+  <text x="600" y="1155" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="10" fill="#aebaff">VIDEO EDITING  •  CYBERSECURITY</text>
+  <text x="600" y="1215" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" letter-spacing="6" fill="#6f7fc9">GABÈS  —  TUNISIA</text>
+</svg>
